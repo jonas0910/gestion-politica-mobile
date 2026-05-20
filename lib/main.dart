@@ -59,7 +59,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Gestión Política Asistencia',
-      theme: AppTheme.darkTheme, // Aplicar tema formal y elegante (Obsidian Navy)
+      theme: AppTheme.lightTheme, // Aplicar tema formal y elegante (Minimalist Off-White)
       debugShowCheckedModeBanner: false,
       home: Consumer<AuthProvider>(
         builder: (context, auth, _) {
@@ -87,69 +87,60 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          color: AppTheme.backgroundColor,
-        ),
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Logo/Icono con efecto de elevación
-              Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppTheme.cardColor,
-                  border: Border.all(
-                    color: AppTheme.primaryLightColor.withOpacity(0.15),
-                    width: 1.5,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppTheme.primaryColor.withOpacity(0.1),
-                      blurRadius: 30,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.verified_user_outlined,
-                  size: 64,
-                  color: AppTheme.primaryLightColor,
+      backgroundColor: AppTheme.backgroundColor,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Icono / Isotipo Minimalista con Borde Delgado
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppTheme.cardColor,
+                border: Border.all(
+                  color: AppTheme.borderColor,
+                  width: 1,
                 ),
               ),
-              const SizedBox(height: 32),
-              
-              // Título
-              Text(
-                'GESTIÓN POLÍTICA',
-                style: GoogleFonts.outfit(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  letterSpacing: 2.0,
-                ),
+              child: const Icon(
+                Icons.verified_user_outlined,
+                size: 48,
+                color: AppTheme.primaryColor,
               ),
-              const SizedBox(height: 8),
-              
-              // Subtítulo
-              Text(
-                'Iniciando canal stateless seguro...',
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  color: AppTheme.textSecondary,
-                ),
+            ),
+            const SizedBox(height: 24),
+            
+            // Título Principal
+            Text(
+              'GESTIÓN POLÍTICA',
+              style: GoogleFonts.inter(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.textPrimary,
+                letterSpacing: 2.0,
               ),
-              const SizedBox(height: 48),
-              
-              // Spinner elegante
-              const SpinKitDoubleBounce(
-                color: AppTheme.primaryLightColor,
-                size: 40,
+            ),
+            const SizedBox(height: 6),
+            
+            // Subtítulo
+            Text(
+              'Iniciando sesión segura...',
+              style: GoogleFonts.inter(
+                fontSize: 12,
+                color: AppTheme.textSecondary,
+                fontWeight: FontWeight.w400,
+                letterSpacing: 0.3,
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 36),
+            
+            // Spinner minimalista y sutil
+            const SpinKitDoubleBounce(
+              color: AppTheme.primaryColor,
+              size: 32,
+            ),
+          ],
         ),
       ),
     );

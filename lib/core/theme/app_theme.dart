@@ -2,78 +2,83 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Paleta de Colores Elegante y Formal (Obsidian Navy & Slate)
-  static const Color primaryColor = Color(0xFF2563EB); // Royal Blue
-  static const Color primaryLightColor = Color(0xFF60A5FA);
-  static const Color accentColor = Color(0xFFD97706); // Gold/Amber Accent
-  static const Color backgroundColor = Color(0xFF0F172A); // Deep Slate Navy
-  static const Color cardColor = Color(0xFF1E293B); // Darker Blue-Slate Card
-  static const Color surfaceColor = Color(0xFF334155);
-  static const Color errorColor = Color(0xFFEF4444); // Premium Coral Red
-  static const Color successColor = Color(0xFF10B981); // Emerald Green
-  static const Color exitColor = Color(0xFF06B6D4); // Cyan Blue for Exit
+  // Paleta de Colores Minimalista y Elegante
+  static const Color primaryColor = Color(0xFF1E3A8A); // Deep Navy Blue Accent
+  static const Color primaryLightColor = Color(0xFF2563EB); // Royal Blue
+  static const Color accentColor = Color(0xFF1E3A8A); // Keep interaction accent uniform
+  static const Color backgroundColor = Color(0xFFF8F9FA); // Dominant Soft Off-White
+  static const Color cardColor = Color(0xFFFFFFFF); // Clean White Card
+  static const Color surfaceColor = Color(0xFFFFFFFF);
+  static const Color borderColor = Color(0xFFE9ECEF); // Soft 1px Border Grey
+  
+  static const Color errorColor = Color(0xFFDC2626); // Clean Premium Red
+  static const Color successColor = Color(0xFF16A34A); // Clean Premium Green
+  static const Color exitColor = Color(0xFF475569); // Slate for Exit/Secondary
 
-  static const Color textPrimary = Color(0xFFF8FAFC); // Almost White
-  static const Color textSecondary = Color(0xFF94A3B8); // Cool Slate Grey
+  static const Color textPrimary = Color(0xFF212529); // Charcoal Grey
+  static const Color textSecondary = Color(0xFF6C757D); // Soft Slate Grey
 
-  // Gradientes Premium
+  // Gradientes extremadamente sutiles y elegantes (evitando efectos llamativos o chillones)
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [primaryColor, Color(0xFF1D4ED8)],
+    colors: [primaryColor, Color(0xFF172554)], // Muy bajo contraste navy para elegancia pura
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient darkCardGradient = LinearGradient(
-    colors: [cardColor, Color(0xFF0F172A)],
+    colors: [cardColor, backgroundColor],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
 
   static const LinearGradient accentGradient = LinearGradient(
-    colors: [accentColor, Color(0xFFB45309)],
+    colors: [primaryColor, Color(0xFF1D4ED8)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  static ThemeData get darkTheme {
+  static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
       primaryColor: primaryColor,
       scaffoldBackgroundColor: backgroundColor,
       cardColor: cardColor,
-      colorScheme: const ColorScheme.dark(
+      canvasColor: backgroundColor,
+      dialogBackgroundColor: cardColor,
+      colorScheme: const ColorScheme.light(
         primary: primaryColor,
-        secondary: accentColor,
+        secondary: primaryColor,
         background: backgroundColor,
         surface: cardColor,
         error: errorColor,
       ),
       textTheme: TextTheme(
-        displayLarge: GoogleFonts.outfit(
-          fontSize: 32,
-          fontWeight: FontWeight.bold,
+        displayLarge: GoogleFonts.inter(
+          fontSize: 30,
+          fontWeight: FontWeight.w700,
           color: textPrimary,
           letterSpacing: -0.5,
         ),
-        displayMedium: GoogleFonts.outfit(
-          fontSize: 26,
-          fontWeight: FontWeight.bold,
+        displayMedium: GoogleFonts.inter(
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
           color: textPrimary,
           letterSpacing: -0.5,
         ),
-        titleLarge: GoogleFonts.outfit(
-          fontSize: 20,
+        titleLarge: GoogleFonts.inter(
+          fontSize: 18,
           fontWeight: FontWeight.w600,
           color: textPrimary,
+          letterSpacing: 0.2,
         ),
         titleMedium: GoogleFonts.inter(
-          fontSize: 16,
+          fontSize: 15,
           fontWeight: FontWeight.w500,
           color: textPrimary,
         ),
         bodyLarge: GoogleFonts.inter(
-          fontSize: 15,
+          fontSize: 14,
           color: textPrimary,
           height: 1.5,
         ),
@@ -83,7 +88,7 @@ class AppTheme {
           height: 1.4,
         ),
         labelLarge: GoogleFonts.inter(
-          fontSize: 14,
+          fontSize: 13,
           fontWeight: FontWeight.w600,
           color: textPrimary,
         ),
@@ -91,53 +96,54 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: cardColor,
         elevation: 0,
+        margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: Color(0xFF334155), width: 1),
+          borderRadius: BorderRadius.circular(10), // Rango de 8-12px
+          side: const BorderSide(color: borderColor, width: 1),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFF1E293B).withOpacity(0.5),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        fillColor: cardColor,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF334155), width: 1.5),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: borderColor, width: 1),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF334155), width: 1.5),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: borderColor, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: primaryColor, width: 2),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: primaryColor, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: errorColor, width: 1.5),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: errorColor, width: 1),
         ),
         hintStyle: GoogleFonts.inter(
-          color: textSecondary,
-          fontSize: 14,
+          color: textSecondary.withOpacity(0.8),
+          fontSize: 13,
         ),
         labelStyle: GoogleFonts.inter(
           color: textSecondary,
-          fontSize: 14,
+          fontSize: 13,
         ),
         prefixIconColor: textSecondary,
         suffixIconColor: textSecondary,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          foregroundColor: textPrimary,
+          foregroundColor: Colors.white,
           backgroundColor: primaryColor,
           elevation: 0,
-          minimumSize: const Size(double.infinity, 54),
+          minimumSize: const Size(double.infinity, 48),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
           textStyle: GoogleFonts.inter(
-            fontSize: 16,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.2,
           ),
@@ -146,28 +152,35 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: textPrimary,
-          minimumSize: const Size(double.infinity, 54),
-          side: const BorderSide(color: Color(0xFF334155), width: 1.5),
+          minimumSize: const Size(double.infinity, 48),
+          side: const BorderSide(color: borderColor, width: 1),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
           textStyle: GoogleFonts.inter(
-            fontSize: 16,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: backgroundColor,
+        backgroundColor: cardColor,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: GoogleFonts.outfit(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-          color: textPrimary,
+        shape: const Border(
+          bottom: BorderSide(color: borderColor, width: 1),
         ),
-        iconTheme: const IconThemeData(color: textPrimary),
+        titleTextStyle: GoogleFonts.inter(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: textPrimary,
+          letterSpacing: 0.5,
+        ),
+        iconTheme: const IconThemeData(color: textPrimary, size: 20),
       ),
     );
   }
+
+  // Mantener alias darkTheme para evitar romper código heredado, pero devolviendo el nuevo tema minimalista lightTheme
+  static ThemeData get darkTheme => lightTheme;
 }
